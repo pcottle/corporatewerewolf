@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-night-900 text-moon-100;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(230, 57, 70, 0.07), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(240, 168, 33, 0.05), transparent 60%),
+      #0b0e14;
+  }
+  h1, h2, h3, h4 {
+    font-family: Fraunces, Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blood-500 px-6 py-3 font-display font-semibold text-white transition hover:bg-blood-400 focus:outline-none focus:ring-2 focus:ring-blood-400/60 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-display font-semibold text-moon-100 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/30 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* Redaction bar that slides away to reveal the word beneath. */
+  .redact {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .redact::after {
+    content: "";
+    position: absolute;
+    inset: 0.06em -0.08em;
+    background: #e63946;
+    transform-origin: right;
+    animation: unredact 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.1s both;
+  }
+  @keyframes unredact {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* Film-grain overlay for the landing page. */
+  .grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/15 bg-night-800 px-4 py-3 text-moon-100 placeholder-moon-500 focus:border-blood-400/60 focus:outline-none focus:ring-1 focus:ring-blood-400/40;
+  }
+}
